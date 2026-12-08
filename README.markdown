@@ -54,7 +54,18 @@ This repository contains my configuration files and setup scripts for a macOS de
    ```
 2. **Install everything via Brewfile**
    ```bash
+   brew trust hefgi/tap   # my own tap (suivi); Homebrew refuses untrusted taps
    brew bundle --file=Brewfile
+   ```
+   **Install Claude Code** with the native installer (not Homebrew, so it auto-updates):
+   ```bash
+   curl -fsSL https://claude.ai/install.sh | bash
+   ```
+   **Install tools built from source with cargo** (`rust` comes from the Brewfile):
+   ```bash
+   # recif: Claude Code profile switcher (https://github.com/hefgi/recif)
+   cargo install --git https://github.com/hefgi/recif --root ~/.local
+   codesign --force --sign - ~/.local/bin/recif   # macOS: re-sign after install
    ```
 3. **Symlink configuration files**
    ```bash
@@ -77,16 +88,19 @@ This repository contains my configuration files and setup scripts for a macOS de
    git config --global user.signingkey "your-ssh-public-key"
    ```
 
-6. **Reload your shell**
+6. **Machine-local shell config**
+   Anything specific to one machine (work aliases, tools you rarely use) goes in `~/.zshrc.local`, which `.zshrc` sources and git does not track. For example, add recif profile aliases there with `recif add <name> --alias --rc ~/.zshrc.local`.
+
+7. **Reload your shell**
    ```bash
    source ~/.zshrc
    ```
-7. **Configure Powerlevel10k**
+8. **Configure Powerlevel10k**
    ```bash
    p10k configure
    ```
 
-8. **Install last stable Node Version**
+9. **Install last stable Node Version**
    ```bash
    nvm install --lts
    nvm alias default 'lts/*'
@@ -97,7 +111,7 @@ The `.gitconfig` is preconfigured for SSH commit signing via 1Password. To set i
 
 1. Install and configure 1Password with an SSH key
 2. Enable the 1Password SSH agent — see [1Password SSH docs](https://developer.1password.com/docs/ssh/)
-3. Set your signing key (step 4 above) to the public key from 1Password
+3. Set your signing key (step 5 above) to the public key from 1Password
 
 Once configured, all commits will be automatically signed.
 
@@ -156,6 +170,9 @@ Global Claude Code configuration is tracked in `.claude/`:
 - **`settings.json`** — shared permissions, environment variables, and defaults
 - **`settings.local.json`** — machine-specific overrides (not meant to be shared as-is)
 - **`hooks/notify.sh`** — macOS notification hook for task completion alerts
+- **`hooks/herdr-agent-state.sh`** — reports sessions to [herdr](https://herdr.dev) (managed by herdr)
+- **`abtop-statusline.sh`** — status line that feeds rate limits to `abtop`
+- Hooks also call `rtk`, `bd` (beads) and `suivi`, all installed by the Brewfile
 - **`skills/`** — symlinks to shared `.agents/skills/`
 
 The symlink in step 3 links `~/.claude` to the repo, so all Claude Code config stays in sync.
@@ -170,18 +187,15 @@ The symlink in step 3 links `~/.claude` to the repo, so all Claude Code config s
 - `eza` → aliased to `ls` if installed (modern replacement with icons and Git status).
 - `yazi` → aliased to `open` for quick terminal file browsing.
 
-### 🛠 OPTIONAL: Tooling - cool stuff to use
+### 🛠 Tooling: cool stuff to use
+All installed by the Brewfile.
+
 - `yazi` – fast terminal file manager with previews
 - `bat` – modern `cat` replacement with syntax highlighting, Git integration
 - `fzf` – fuzzy finder for files, history, Git branches
 - `eza` – modern `ls` replacement (icons, Git status)
 - `z` (or `zoxide`) – quickly jump between frequently used directories
 - `GitX` – macOS GUI Git client for visual source-control management - good GUI alternative to `git tree`
-
-**Install everything via Brewfile**
-   ```bash
-   brew bundle --file=Brewfile-cool-tools
-   ```
 ---
 
 ## ❤️ Acknowledgments
