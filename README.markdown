@@ -19,6 +19,7 @@ This repository contains my configuration files and setup scripts for a macOS de
     - [Python](#python)
     - [IDE / Text Editors](#ide-text-editors)
   - [🤖 pi](#pi)
+  - [🧩 Skills](#skills)
   - [🤖 Claude Code](#claude-code)
   - [🔖 Aliases](#aliases)
   - [🛠 Tooling: cool stuff to use](#tooling-cool-stuff-to-use)
@@ -54,7 +55,18 @@ This repository contains my configuration files and setup scripts for a macOS de
    ```
 2. **Install everything via Brewfile**
    ```bash
+   brew trust hefgi/tap   # my own tap (suivi); Homebrew refuses untrusted taps
    brew bundle --file=Brewfile
+   ```
+   **Install Claude Code** with the native installer (not Homebrew, so it auto-updates):
+   ```bash
+   curl -fsSL https://claude.ai/install.sh | bash
+   ```
+   **Install tools built from source with cargo** (`rust` comes from the Brewfile):
+   ```bash
+   # recif: Claude Code profile switcher (https://github.com/hefgi/recif)
+   cargo install --git https://github.com/hefgi/recif --root ~/.local
+   codesign --force --sign - ~/.local/bin/recif   # macOS: re-sign after install
    ```
 3. **Symlink configuration files**
    ```bash
@@ -68,7 +80,16 @@ This repository contains my configuration files and setup scripts for a macOS de
 4. **Copy pi configuration** (not symlinked — pi writes runtime data here)
    ```bash
    cp -r ~/dotfiles/.pi ~/.pi
-   cp -r ~/dotfiles/.agents ~/.agents
+   ```
+   **Install agent skills** from the [skills.sh](https://skills.sh) lock file (`.agents/.skill-lock.json`), for Claude Code, pi and the other agents it lists:
+   ```bash
+   ~/dotfiles/scripts/install-skills.sh
+   ```
+   **Install agent integrations** (they write their own hook scripts; `settings.json` already points at them, so abtop's "statusLine already configured" warning is expected):
+   ```bash
+   herdr integration install claude
+   herdr integration install pi
+   abtop --setup
    ```
 5. **Configure Git**
    ```bash
@@ -77,16 +98,19 @@ This repository contains my configuration files and setup scripts for a macOS de
    git config --global user.signingkey "your-ssh-public-key"
    ```
 
-6. **Reload your shell**
+6. **Machine-local shell config**
+   Anything specific to one machine (work aliases, tools you rarely use) goes in `~/.zshrc.local`, which `.zshrc` sources and git does not track. For example, add recif profile aliases there with `recif add <name> --alias --rc ~/.zshrc.local`.
+
+7. **Reload your shell**
    ```bash
    source ~/.zshrc
    ```
-7. **Configure Powerlevel10k**
+8. **Configure Powerlevel10k**
    ```bash
    p10k configure
    ```
 
-8. **Install last stable Node Version**
+9. **Install last stable Node Version**
    ```bash
    nvm install --lts
    nvm alias default 'lts/*'
@@ -97,7 +121,7 @@ The `.gitconfig` is preconfigured for SSH commit signing via 1Password. To set i
 
 1. Install and configure 1Password with an SSH key
 2. Enable the 1Password SSH agent — see [1Password SSH docs](https://developer.1password.com/docs/ssh/)
-3. Set your signing key (step 4 above) to the public key from 1Password
+3. Set your signing key (step 5 above) to the public key from 1Password
 
 Once configured, all commits will be automatically signed.
 
@@ -132,15 +156,20 @@ Use Xcode for iOS Development.
 Use Vim for terminal editing and Sublime Text for GUI editing.
 
 ### 🤖 pi
-pi configuration is tracked in `.pi/` and `.agents/`:
-- **`agent/settings.json`** — packages, default provider/model, and theme
+pi configuration is tracked in `.pi/`:
+- **`agent/settings.json`** — packages, default provider/model, and theme (pi installs the listed packages itself)
+- **`agent/models.json`** — custom providers and models
 - **`agent/AGENTS.md`** — global agent instructions (e.g. prefer Brew, use tmux)
-- **`agent/extensions/`** — extension configs (e.g. pi-rtk-optimizer)
-- **`agent/skills/`** — symlinks to shared `.agents/skills/`
-- **`web-search.json`** — API keys for web search (Exa + Gemini)
-- **`.agents/skills/`** — shared skill definitions used by both pi and Claude Code
+- **`agent/extensions/`** — `suivi.js` (time tracking) and the pi-rtk-optimizer config. herdr's extension comes from `herdr integration install pi`
+- **`web-search.json`** — template for web search API keys (Exa + Gemini)
 
-The `.pi/` and `.agents/` directories are **not symlinked** — they're meant to be copied, since pi writes runtime data (sessions, logs) to `~/.pi`.
+The `.pi/` directory is **not symlinked**: it's meant to be copied, since pi writes runtime data (sessions, logs, auth) to `~/.pi`.
+
+### 🧩 Skills
+Skills are managed with [skills.sh](https://skills.sh) (`npx skills add <repo> -g`). Only the lock file is tracked: `.agents/.skill-lock.json` lists every global skill and the repo it comes from, and `scripts/install-skills.sh` reinstalls them all (`npx skills install` only restores project lock files). After adding or removing a skill, copy the lock file back:
+```bash
+cp ~/.agents/.skill-lock.json ~/dotfiles/.agents/.skill-lock.json
+```
 
 **Setup after copying `.pi/` to `~/.pi`:**
 1. **Configure web search API keys** in `~/.pi/web-search.json`:
@@ -156,7 +185,8 @@ Global Claude Code configuration is tracked in `.claude/`:
 - **`settings.json`** — shared permissions, environment variables, and defaults
 - **`settings.local.json`** — machine-specific overrides (not meant to be shared as-is)
 - **`hooks/notify.sh`** — macOS notification hook for task completion alerts
-- **`skills/`** — symlinks to shared `.agents/skills/`
+- Hooks call `rtk`, `bd` (beads), `suivi` and [herdr](https://herdr.dev)'s `hooks/herdr-agent-state.sh`; the status line runs `abtop-statusline.sh`. The two scripts are generated by `herdr integration install claude` and `abtop --setup` (step 4), not tracked here
+- **`skills/`** — installed by `scripts/install-skills.sh`, not tracked here
 
 The symlink in step 3 links `~/.claude` to the repo, so all Claude Code config stays in sync.
 
@@ -170,18 +200,15 @@ The symlink in step 3 links `~/.claude` to the repo, so all Claude Code config s
 - `eza` → aliased to `ls` if installed (modern replacement with icons and Git status).
 - `yazi` → aliased to `open` for quick terminal file browsing.
 
-### 🛠 OPTIONAL: Tooling - cool stuff to use
+### 🛠 Tooling: cool stuff to use
+All installed by the Brewfile.
+
 - `yazi` – fast terminal file manager with previews
 - `bat` – modern `cat` replacement with syntax highlighting, Git integration
 - `fzf` – fuzzy finder for files, history, Git branches
 - `eza` – modern `ls` replacement (icons, Git status)
 - `z` (or `zoxide`) – quickly jump between frequently used directories
 - `GitX` – macOS GUI Git client for visual source-control management - good GUI alternative to `git tree`
-
-**Install everything via Brewfile**
-   ```bash
-   brew bundle --file=Brewfile-cool-tools
-   ```
 ---
 
 ## ❤️ Acknowledgments

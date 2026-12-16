@@ -57,6 +57,7 @@ fi
 export PATH="/opt/homebrew/bin:$PATH"
 export PATH="/opt/homebrew/sbin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
+export PATH="/usr/local/bin:$PATH"
 
 # ----- NVM -----
 export NVM_DIR="$HOME/.nvm"
@@ -151,3 +152,14 @@ export PATH="/Applications/Sublime Text.app/Contents/SharedSupport/bin:$PATH"
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+# --- Gas Town Integration (managed by gt) ---
+export GASTOWN_DISABLE_OFFER_ADD=1
+[[ -f "/Users/fja/.config/gastown/shell-hook.sh" ]] && source "/Users/fja/.config/gastown/shell-hook.sh"
+# --- End Gas Town ---
+
+eval "$(mise activate zsh)"
+export PATH="$HOME/.cargo/bin:$PATH"
+
+# Machine-local config (not in dotfiles)
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local

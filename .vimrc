@@ -7,6 +7,9 @@ filetype plugin indent on
 set background=dark
 colorscheme solarized
 
+" fzf
+set rtp+=/opt/homebrew/opt/fzf
+
 " custom config
 set nocompatible
 set term=xterm-256color
@@ -18,8 +21,6 @@ set t_Co=256
 set fillchars+=stl:\ ,stlnc:\
 set mouse=a
 set clipboard=unnamed
-
-" PH2M config
 set autoindent            " auto-indent
 set tabstop=2             " tab spacing
 set softtabstop=2         " unify
