@@ -66,6 +66,7 @@ brew "herdr"                       # Agent multiplexer (Claude Code SessionStart
 brew "abtop"                       # Agent session monitor (Claude Code status line)
 brew "llmfit"                      # Find which LLMs fit your hardware
 brew "hefgi/tap/suivi"             # AI agent time tracking (Claude Code hooks)
+brew "hefgi/tap/ecluse"            # Ephemeral local environments for coding agents
 
 # GUI apps (Casks)
 cask "visual-studio-code"         # VS Code
@@ -81,6 +82,7 @@ cask "orbstack"                   # OrbStack — Docker Desktop replacement
 cask "1password-cli"              # 1Password CLI
 cask "tailscale-app"              # Tailscale VPN
 cask "gitx"                       # Git GUI
+cask "ego-lite"                   # Browser for AI agents (ships the ego-browser skill)
 
 # VS Code Extensions
 vscode "anthropic.claude-code"
