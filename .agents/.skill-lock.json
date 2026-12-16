@@ -131,6 +131,17 @@
       "sourceUrl": "https://github.com/hefgi/skills.git",
       "updatedAt": "2026-03-17T11:38:22.470Z"
     },
+    "review-workflow": {
+      "commit": "d22289fff77cce0b2df1ebbcdb641c9ce0e1881b",
+      "installedAt": "2026-12-16T12:31:23.836Z",
+      "pluginName": "review-workflow",
+      "skillFolderHash": "5e64aabba9397262fdf988ac2f6c8d1e10792f79",
+      "skillPath": "review-workflow/SKILL.md",
+      "source": "hefgi/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/hefgi/skills.git",
+      "updatedAt": "2026-12-16T12:31:23.836Z"
+    },
     "shortcut": {
       "installedAt": "2026-03-17T09:46:21.381Z",
       "skillFolderHash": "7a2d82091ccc0e16de767fe356acfba3d5797f86",
