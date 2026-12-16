@@ -19,6 +19,7 @@ This repository contains my configuration files and setup scripts for a macOS de
     - [Python](#python)
     - [IDE / Text Editors](#ide-text-editors)
   - [🤖 pi](#pi)
+  - [🧩 Skills](#skills)
   - [🤖 Claude Code](#claude-code)
   - [🔖 Aliases](#aliases)
   - [🛠 Tooling: cool stuff to use](#tooling-cool-stuff-to-use)
@@ -79,7 +80,10 @@ This repository contains my configuration files and setup scripts for a macOS de
 4. **Copy pi configuration** (not symlinked — pi writes runtime data here)
    ```bash
    cp -r ~/dotfiles/.pi ~/.pi
-   cp -r ~/dotfiles/.agents ~/.agents
+   ```
+   **Install agent skills** from the [skills.sh](https://skills.sh) lock file (`.agents/.skill-lock.json`), for Claude Code, pi and the other agents it lists:
+   ```bash
+   ~/dotfiles/scripts/install-skills.sh
    ```
 5. **Configure Git**
    ```bash
@@ -146,15 +150,20 @@ Use Xcode for iOS Development.
 Use Vim for terminal editing and Sublime Text for GUI editing.
 
 ### 🤖 pi
-pi configuration is tracked in `.pi/` and `.agents/`:
-- **`agent/settings.json`** — packages, default provider/model, and theme
+pi configuration is tracked in `.pi/`:
+- **`agent/settings.json`** — packages, default provider/model, and theme (pi installs the listed packages itself)
+- **`agent/models.json`** — custom providers and models
 - **`agent/AGENTS.md`** — global agent instructions (e.g. prefer Brew, use tmux)
-- **`agent/extensions/`** — extension configs (e.g. pi-rtk-optimizer)
-- **`agent/skills/`** — symlinks to shared `.agents/skills/`
-- **`web-search.json`** — API keys for web search (Exa + Gemini)
-- **`.agents/skills/`** — shared skill definitions used by both pi and Claude Code
+- **`agent/extensions/`** — `suivi.js` (time tracking), `herdr-agent-state.ts` (managed by herdr) and the pi-rtk-optimizer config
+- **`web-search.json`** — template for web search API keys (Exa + Gemini)
 
-The `.pi/` and `.agents/` directories are **not symlinked** — they're meant to be copied, since pi writes runtime data (sessions, logs) to `~/.pi`.
+The `.pi/` directory is **not symlinked**: it's meant to be copied, since pi writes runtime data (sessions, logs, auth) to `~/.pi`.
+
+### 🧩 Skills
+Skills are managed with [skills.sh](https://skills.sh) (`npx skills add <repo> -g`). Only the lock file is tracked: `.agents/.skill-lock.json` lists every global skill and the repo it comes from, and `scripts/install-skills.sh` reinstalls them all (`npx skills install` only restores project lock files). After adding or removing a skill, copy the lock file back:
+```bash
+cp ~/.agents/.skill-lock.json ~/dotfiles/.agents/.skill-lock.json
+```
 
 **Setup after copying `.pi/` to `~/.pi`:**
 1. **Configure web search API keys** in `~/.pi/web-search.json`:
@@ -173,7 +182,7 @@ Global Claude Code configuration is tracked in `.claude/`:
 - **`hooks/herdr-agent-state.sh`** — reports sessions to [herdr](https://herdr.dev) (managed by herdr)
 - **`abtop-statusline.sh`** — status line that feeds rate limits to `abtop`
 - Hooks also call `rtk`, `bd` (beads) and `suivi`, all installed by the Brewfile
-- **`skills/`** — symlinks to shared `.agents/skills/`
+- **`skills/`** — installed by `scripts/install-skills.sh`, not tracked here
 
 The symlink in step 3 links `~/.claude` to the repo, so all Claude Code config stays in sync.
 
