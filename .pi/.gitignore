@@ -1,4 +1,12 @@
 # Runtime / ephemeral files — do not commit
 agent/sessions/
 agent/logs/
+agent/auth.json
+agent/npm/
+agent/git/
+agent/skills/
+agent/mcp-*.json
+agent/models-store.json
+agent/pi-web-access/
+exa-usage.json
 *.log

@@ -1,15 +1,36 @@
 {
   "packages": [
     "npm:pi-powerline-footer",
-    "git:https://github.com/hasit/pi-community-themes",
+    {
+      "source": "git:https://github.com/hasit/pi-community-themes",
+      "themes": [
+        "+themes/atom-one-dark.json"
+      ]
+    },
     "npm:pi-web-access",
     "npm:pi-rtk-optimizer",
     "npm:pi-tool-display",
-    "npm:pi-ask-user"
+    "npm:pi-ask-user",
+    {
+      "source": "npm:pi-mcp-adapter",
+      "extensions": [
+        "-index.ts"
+      ]
+    }
   ],
-  "lastChangelogVersion": "0.70.5",
+  "lastChangelogVersion": "1.6.0",
   "defaultProvider": "kimi-coding",
-  "defaultModel": "k2p6",
-  "defaultThinkingLevel": "medium",
-  "theme": "solarized-dark"
+  "defaultModel": "kimi-for-coding",
+  "defaultThinkingLevel": "high",
+  "theme": "solarized-dark",
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-powerline-footer\",\"scope\":\"user\"}": "0.22.0",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"npm:pi-rtk-optimizer\",\"scope\":\"user\"}": "0.9.0",
+    "{\"source\":\"npm:pi-tool-display\",\"scope\":\"user\"}": "0.5.0",
+    "{\"source\":\"npm:pi-mcp-adapter\",\"scope\":\"user\"}": "7.0.1"
+  },
+  "extensions": [
+    "+builtin:mcp"
+  ]
 }
