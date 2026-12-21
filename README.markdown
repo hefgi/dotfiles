@@ -69,7 +69,7 @@ This repository contains my configuration files and setup scripts for a macOS de
    ```
 5. **Install everything via Brewfile**
    ```bash
-   brew trust hefgi/tap   # my own tap (suivi); Homebrew refuses untrusted taps
+   brew trust hefgi/tap getsentry/tools hashicorp/tap   # third-party taps (suivi, sentry, terraform); Homebrew refuses untrusted taps
    brew bundle --file=Brewfile
    ```
    **Install tools built from source with cargo** (`rust` comes from the Brewfile):
