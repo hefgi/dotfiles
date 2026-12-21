@@ -87,6 +87,12 @@ cask "slack"                      # Slack
 cask "figma"                      # Figma
 cask "granola"                    # Granola meeting notes
 cask "zoom"                       # Zoom
+cask "telegram"                   # Telegram
+cask "discord"                    # Discord
+cask "whatsapp"                   # WhatsApp
+cask "nordvpn"                    # NordVPN
+cask "ledger-wallet"              # Ledger Wallet
+cask "brainfm"                    # Brain.fm
 
 # VS Code Extensions
 vscode "anthropic.claude-code"

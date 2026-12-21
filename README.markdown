@@ -71,7 +71,6 @@ This repository contains my configuration files and setup scripts for a macOS de
    ```bash
    brew trust hefgi/tap   # my own tap (suivi); Homebrew refuses untrusted taps
    brew bundle --file=Brewfile
-   brew bundle --file=Brewfile.personal   # personal machines only (chat apps, VPN, Ledger)
    ```
    **Install tools built from source with cargo** (`rust` comes from the Brewfile):
    ```bash
