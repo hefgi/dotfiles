@@ -71,7 +71,6 @@ brew "hefgi/tap/ecluse"            # Ephemeral local environments for coding age
 # GUI apps (Casks)
 cask "visual-studio-code"         # VS Code
 cask "google-chrome"              # Chrome
-cask "telegram"                   # Telegram
 cask "iterm2"                     # iTerm2
 cask "sublime-text"               # Sublime Text
 cask "claude"                     # Anthropic's official Claude AI desktop app
@@ -83,6 +82,16 @@ cask "1password-cli"              # 1Password CLI
 cask "tailscale-app"              # Tailscale VPN
 cask "gitx"                       # Git GUI
 cask "ego-lite"                   # Browser for AI agents (ships the ego-browser skill)
+cask "1password"                  # 1Password app
+cask "slack"                      # Slack
+cask "granola"                    # Granola meeting notes
+cask "zoom"                       # Zoom
+cask "telegram"                   # Telegram
+cask "discord"                    # Discord
+cask "whatsapp"                   # WhatsApp
+cask "nordvpn"                    # NordVPN
+cask "ledger-wallet"              # Ledger Wallet
+cask "brainfm"                    # Brain.fm
 
 # VS Code Extensions
 vscode "anthropic.claude-code"

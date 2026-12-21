@@ -39,8 +39,7 @@ This repository contains my configuration files and setup scripts for a macOS de
 
 ## 🛠 Prerequisites
 - macOS (Zsh is default shell)
-- Homebrew installed — this will install Xcode command line tools — see [brew.sh](https://brew.sh/)
-- Oh My Zsh installed — see [ohmyzsh/ohmyzsh](https://github.com/ohmyzsh/ohmyzsh?tab=readme-ov-file#basic-installation)
+- Everything else (Claude Code, Homebrew, 1Password, Oh My Zsh) is installed in the steps below
 
 ---
 
@@ -48,19 +47,30 @@ This repository contains my configuration files and setup scripts for a macOS de
 **Warning**: If you want to give these dotfiles a try, you should first fork this repository, review the code, and remove things you don't want or need. Don't blindly use my settings unless you know what that entails. Use at your own risk!
 
 ### ✅ Installation Steps
-1. **Clone this repo**
+1. **Install Claude Code first** with the native installer (not Homebrew, so it auto-updates). It needs no dependencies, so you can then ask it to run the rest of these steps:
+   ```bash
+   curl -fsSL https://claude.ai/install.sh | bash
+   ```
+   Don't link `~/.claude` to this repo yet: its hooks call tools installed by later steps, so linking is the last step.
+2. **Install Homebrew** (this also installs the Xcode command line tools), see [brew.sh](https://brew.sh/)
+   ```bash
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   eval "$(/opt/homebrew/bin/brew shellenv)"   # until .zshrc is linked
+   ```
+3. **Install 1Password** (app + CLI). Commit signing and restoring secrets depend on it.
+   ```bash
+   brew install --cask 1password 1password-cli
+   ```
+   Sign in, then in 1Password → Settings → Developer, turn on **Use the SSH agent** and **Integrate with 1Password CLI**. See [1Password SSH & Commit Signing](#1password-ssh--commit-signing).
+4. **Clone this repo**
    ```bash
    git clone https://github.com/hefgi/dotfiles.git ~/dotfiles
    cd ~/dotfiles
    ```
-2. **Install everything via Brewfile**
+5. **Install everything via Brewfile**
    ```bash
    brew trust hefgi/tap   # my own tap (suivi); Homebrew refuses untrusted taps
    brew bundle --file=Brewfile
-   ```
-   **Install Claude Code** with the native installer (not Homebrew, so it auto-updates):
-   ```bash
-   curl -fsSL https://claude.ai/install.sh | bash
    ```
    **Install tools built from source with cargo** (`rust` comes from the Brewfile):
    ```bash
@@ -68,60 +78,100 @@ This repository contains my configuration files and setup scripts for a macOS de
    cargo install --git https://github.com/hefgi/recif --root ~/.local
    codesign --force --sign - ~/.local/bin/recif   # macOS: re-sign after install
    ```
-3. **Symlink configuration files**
+6. **Install Oh My Zsh** without letting it touch `.zshrc`
    ```bash
-   ln -s ~/dotfiles/.zshrc ~/.zshrc
+   RUNZSH=no KEEP_ZSHRC=yes sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+   ```
+7. **Symlink configuration files**
+   ```bash
+   ln -sf ~/dotfiles/.zshrc ~/.zshrc   # -f: replaces the template Oh My Zsh writes when there was no .zshrc
    ln -s ~/dotfiles/.zprofile ~/.zprofile
    ln -s ~/dotfiles/.gitconfig ~/.gitconfig
    ln -s ~/dotfiles/.vimrc ~/.vimrc
+   ln -s ~/dotfiles/.p10k.zsh ~/.p10k.zsh
+   mkdir -p ~/.config/git ~/.config/herdr
+   ln -s ~/dotfiles/.config/git/ignore ~/.config/git/ignore          # global gitignore
+   ln -s ~/dotfiles/.config/herdr/config.toml ~/.config/herdr/config.toml
+   mkdir -p ~/Library/Application\ Support/Code/User
    ln -s ~/dotfiles/vscode/settings.json ~/Library/Application\ Support/Code/User/settings.json
-   ln -s ~/dotfiles/.claude ~/.claude
    ```
-4. **Copy pi configuration** (not symlinked — pi writes runtime data here)
+8. **Copy pi configuration** (not symlinked — pi writes runtime data here)
    ```bash
    cp -r ~/dotfiles/.pi ~/.pi
-   ```
-   **Install agent skills** from the [skills.sh](https://skills.sh) lock file (`.agents/.skill-lock.json`), for Claude Code, pi and the other agents it lists:
-   ```bash
-   ~/dotfiles/scripts/install-skills.sh
-   ```
-   **Install agent integrations** (they write their own hook scripts; `settings.json` already points at them, so abtop's "statusLine already configured" warning is expected):
-   ```bash
-   herdr integration install claude
    herdr integration install pi
-   abtop --setup
    ```
-5. **Configure Git**
+9. **Restore machine-local files from 1Password**
+   Files that are not tracked here are stored in 1Password as Documents tagged `dotfiles`, titled `dotfiles: <path>`. List them with `op item list --tags dotfiles`, then:
    ```bash
-   git config --global user.name "Your Name"
-   git config --global user.email "you@example.com"
-   git config --global user.signingkey "your-ssh-public-key"
+   mkdir -p ~/.ssh && chmod 700 ~/.ssh
+   op document get "dotfiles: ~/.zshrc.local" --out-file ~/.zshrc.local
+   op document get "dotfiles: ~/.gitconfig.local (user + includes)" --out-file ~/.gitconfig.local
+   op document get "dotfiles: ~/.ssh/config" --out-file ~/.ssh/config
+   op document get "dotfiles: ~/.ssh/allowed_signers" --out-file ~/.ssh/allowed_signers
+   op document get "dotfiles: ~/.pi/web-search.json" --out-file ~/.pi/web-search.json --force   # replaces the template
+   op document get "dotfiles: ~/.pi/agent/auth.json" --out-file ~/.pi/agent/auth.json
    ```
+   `~/.claude/settings.local.json` is restored in the last step, once `~/.claude` is linked.
+10. **Configure Git identity**
+    `~/.gitconfig` is a symlink to this repo, so don't use `git config --global` (it would write into the repo). Name, email and signing key live in `~/.gitconfig.local`, which `.gitconfig` includes and git does not track. Skip this if you restored it in step 9.
+    ```ini
+    # ~/.gitconfig.local
+    [user]
+    	name = Your Name
+    	email = you@example.com
+    	signingkey = ssh-ed25519 AAAA...   # public key from 1Password
 
-6. **Machine-local shell config**
-   Anything specific to one machine (work aliases, tools you rarely use) goes in `~/.zshrc.local`, which `.zshrc` sources and git does not track. For example, add recif profile aliases there with `recif add <name> --alias --rc ~/.zshrc.local`.
+    # work machine: use the work email for repos under ~/work/
+    [includeIf "gitdir:~/work/"]
+    	path = ~/.gitconfig.work
+    ```
+    ```ini
+    # ~/.gitconfig.work
+    [user]
+    	email = you@work.example.com
+    ```
+11. **Machine-local shell config**
+    Anything specific to one machine (work aliases, tools you rarely use) goes in `~/.zshrc.local`, which `.zshrc` sources and git does not track. For example, add recif profile aliases there with `recif add <name> --alias --rc ~/.zshrc.local`.
+    Keep secrets such as API keys out of tracked files: load them in `~/.zshrc.local` from 1Password, e.g. `export EXA_API_KEY="$(op read "op://<vault>/<item>/<field>")"`.
 
-7. **Reload your shell**
-   ```bash
-   source ~/.zshrc
-   ```
-8. **Configure Powerlevel10k**
-   ```bash
-   p10k configure
-   ```
+12. **Reload your shell**
+    ```bash
+    source ~/.zshrc
+    ```
+13. **Configure Powerlevel10k** (optional: `.p10k.zsh` from step 7 already has my prompt; run this only to change it)
+    ```bash
+    p10k configure
+    ```
 
-9. **Install last stable Node Version**
-   ```bash
-   nvm install --lts
-   nvm alias default 'lts/*'
-   ```
+14. **Install last stable Node Version** (the skills install in the next step uses `npx`)
+    ```bash
+    nvm install --lts
+    nvm alias default 'lts/*'
+    ```
+15. **Link Claude Code config (last)**
+    `settings.json` hooks call `rtk`, `bd`, `suivi`, herdr and abtop scripts, so link it only now. Quit Claude Code first; your login is kept in the macOS Keychain.
+    ```bash
+    mv ~/.claude ~/.claude.bak && ln -s ~/dotfiles/.claude ~/.claude
+    op document get "dotfiles: ~/.claude/settings.local.json" --out-file ~/.claude/settings.local.json
+    ```
+    **Install agent integrations** (they write their own hook scripts into `~/.claude`, so run them after the link; `settings.json` already points at them, so abtop's "statusLine already configured" warning is expected):
+    ```bash
+    herdr integration install claude
+    abtop --setup
+    rtk init -g   # writes ~/.claude/RTK.md, which CLAUDE.md loads with @RTK.md
+    ```
+    **Install agent skills** from the [skills.sh](https://skills.sh) lock file (`.agents/.skill-lock.json`), for Claude Code, pi and the other agents it lists:
+    ```bash
+    ~/dotfiles/scripts/install-skills.sh
+    ```
+    Then reopen Claude Code.
 
 ### 🔐 1Password SSH & Commit Signing
 The `.gitconfig` is preconfigured for SSH commit signing via 1Password. To set it up:
 
-1. Install and configure 1Password with an SSH key
+1. Install 1Password and add an SSH key (step 3 above)
 2. Enable the 1Password SSH agent — see [1Password SSH docs](https://developer.1password.com/docs/ssh/)
-3. Set your signing key (step 5 above) to the public key from 1Password
+3. Set `user.signingkey` in `~/.gitconfig.local` (step 10 above) to the public key from 1Password
 
 Once configured, all commits will be automatically signed.
 
@@ -185,10 +235,10 @@ Global Claude Code configuration is tracked in `.claude/`:
 - **`settings.json`** — shared permissions, environment variables, and defaults
 - **`settings.local.json`** — machine-specific overrides (not meant to be shared as-is)
 - **`hooks/notify.sh`** — macOS notification hook for task completion alerts
-- Hooks call `rtk`, `bd` (beads), `suivi` and [herdr](https://herdr.dev)'s `hooks/herdr-agent-state.sh`; the status line runs `abtop-statusline.sh`. The two scripts are generated by `herdr integration install claude` and `abtop --setup` (step 4), not tracked here
+- Hooks call `rtk`, `bd` (beads), `suivi` and [herdr](https://herdr.dev)'s `hooks/herdr-agent-state.sh`; the status line runs `abtop-statusline.sh`. These scripts and `RTK.md` are generated by `herdr integration install claude`, `abtop --setup` and `rtk init -g` (step 15), not tracked here
 - **`skills/`** — installed by `scripts/install-skills.sh`, not tracked here
 
-The symlink in step 3 links `~/.claude` to the repo, so all Claude Code config stays in sync.
+The last setup step links `~/.claude` to the repo, so all Claude Code config stays in sync.
 
 ### 🔖 Aliases
 - `git logx` → prints a pretty, colored Git log graph with recent 20 commits.

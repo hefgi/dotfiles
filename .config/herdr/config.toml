@@ -1,0 +1,15 @@
+onboarding = false
+
+[ui.toast]
+delivery = "terminal"
+
+[ui]
+status_indicators = "symbols"
+
+[theme]
+name = "terminal"
+auto_switch = false
+
+[ui.sound]
+enabled = true
+path = "sounds/twitch-doanation.mp3"
