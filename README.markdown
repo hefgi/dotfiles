@@ -96,11 +96,23 @@ This repository contains my configuration files and setup scripts for a macOS de
    abtop --setup
    rtk init -g   # writes ~/.claude/RTK.md, which CLAUDE.md loads with @RTK.md
    ```
-5. **Configure Git**
-   ```bash
-   git config --global user.name "Your Name"
-   git config --global user.email "you@example.com"
-   git config --global user.signingkey "your-ssh-public-key"
+5. **Configure Git identity**
+   `~/.gitconfig` is a symlink to this repo, so don't use `git config --global` (it would write into the repo). Name, email and signing key live in `~/.gitconfig.local`, which `.gitconfig` includes and git does not track.
+   ```ini
+   # ~/.gitconfig.local
+   [user]
+   	name = Your Name
+   	email = you@example.com
+   	signingkey = ssh-ed25519 AAAA...   # public key from 1Password
+
+   # work machine: use the work email for repos under ~/work/
+   [includeIf "gitdir:~/work/"]
+   	path = ~/.gitconfig.work
+   ```
+   ```ini
+   # ~/.gitconfig.work
+   [user]
+   	email = you@work.example.com
    ```
 
 6. **Machine-local shell config**
@@ -126,7 +138,7 @@ The `.gitconfig` is preconfigured for SSH commit signing via 1Password. To set i
 
 1. Install and configure 1Password with an SSH key
 2. Enable the 1Password SSH agent — see [1Password SSH docs](https://developer.1password.com/docs/ssh/)
-3. Set your signing key (step 5 above) to the public key from 1Password
+3. Set `user.signingkey` in `~/.gitconfig.local` (step 5 above) to the public key from 1Password
 
 Once configured, all commits will be automatically signed.
 
