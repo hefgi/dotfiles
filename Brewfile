@@ -84,7 +84,6 @@ cask "gitx"                       # Git GUI
 cask "ego-lite"                   # Browser for AI agents (ships the ego-browser skill)
 cask "1password"                  # 1Password app
 cask "slack"                      # Slack
-cask "figma"                      # Figma
 cask "granola"                    # Granola meeting notes
 cask "zoom"                       # Zoom
 cask "telegram"                   # Telegram
