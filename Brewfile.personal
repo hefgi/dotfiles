@@ -1,0 +1,10 @@
+# Personal apps: install on personal machines only, after Brewfile
+#   brew bundle --file=Brewfile.personal
+
+# GUI apps (Casks)
+cask "telegram"                   # Telegram
+cask "discord"                    # Discord
+cask "whatsapp"                   # WhatsApp
+cask "nordvpn"                    # NordVPN
+cask "ledger-wallet"              # Ledger Wallet
+cask "brainfm"                    # Brain.fm
