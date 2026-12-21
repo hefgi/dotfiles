@@ -83,6 +83,16 @@ cask "1password-cli"              # 1Password CLI
 cask "tailscale-app"              # Tailscale VPN
 cask "gitx"                       # Git GUI
 cask "ego-lite"                   # Browser for AI agents (ships the ego-browser skill)
+cask "1password"                  # 1Password app
+cask "slack"                      # Slack
+cask "discord"                    # Discord
+cask "figma"                      # Figma
+cask "granola"                    # Granola meeting notes
+cask "whatsapp"                   # WhatsApp
+cask "zoom"                       # Zoom
+cask "nordvpn"                    # NordVPN
+cask "ledger-wallet"              # Ledger Wallet
+cask "brainfm"                    # Brain.fm
 
 # VS Code Extensions
 vscode "anthropic.claude-code"
