@@ -71,6 +71,7 @@ This repository contains my configuration files and setup scripts for a macOS de
    ```bash
    brew trust hefgi/tap getsentry/tools hashicorp/tap   # third-party taps (suivi, sentry, terraform); Homebrew refuses untrusted taps
    brew bundle --file=Brewfile
+   ./scripts/register-fonts.sh   # cask fonts can stay unregistered on a fresh Mac; run it on the Mac itself, not over SSH
    ```
    **Install tools built from source with cargo** (`rust` comes from the Brewfile):
    ```bash
