@@ -77,6 +77,7 @@ cask "sublime-text"               # Sublime Text
 cask "claude"                     # Anthropic's official Claude AI desktop app
 cask "codex"                      # OpenAI Codex CLI
 cask "font-symbols-only-nerd-font" # Nerd Font for symbols/icons
+cask "font-meslo-for-powerlevel10k" # MesloLGS NF, the font the iTerm2 profile and p10k prompt use
 cask "git-credential-manager"     # Git Credential Manager
 cask "orbstack"                   # OrbStack — Docker Desktop replacement
 cask "1password-cli"              # 1Password CLI
