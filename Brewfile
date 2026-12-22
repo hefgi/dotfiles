@@ -1,5 +1,6 @@
 # Taps
-tap "getsentry/tools"
+tap "getsentry/tools"              # run `brew trust getsentry/tools` before `brew bundle`
+tap "hashicorp/tap"                # run `brew trust hashicorp/tap` before `brew bundle`
 tap "hefgi/tap"                    # run `brew trust hefgi/tap` before `brew bundle`
 
 # Git & GitHub
@@ -52,7 +53,7 @@ brew "awscli"                      # AWS command-line interface
 brew "cloudflared"                 # Cloudflare Tunnel client
 brew "railway"                     # Railway CLI
 brew "getsentry/tools/sentry"      # Sentry CLI
-brew "terraform"                   # Infrastructure as code
+brew "hashicorp/tap/terraform"     # Infrastructure as code (no longer in homebrew/core)
 brew "terragrunt"                  # Thin wrapper for Terraform
 brew "tilt"                        # Kubernetes dev environment
 
@@ -76,6 +77,7 @@ cask "sublime-text"               # Sublime Text
 cask "claude"                     # Anthropic's official Claude AI desktop app
 cask "codex"                      # OpenAI Codex CLI
 cask "font-symbols-only-nerd-font" # Nerd Font for symbols/icons
+cask "font-meslo-for-powerlevel10k" # MesloLGS NF, the font the iTerm2 profile and p10k prompt use
 cask "git-credential-manager"     # Git Credential Manager
 cask "orbstack"                   # OrbStack — Docker Desktop replacement
 cask "1password-cli"              # 1Password CLI

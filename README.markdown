@@ -69,8 +69,9 @@ This repository contains my configuration files and setup scripts for a macOS de
    ```
 5. **Install everything via Brewfile**
    ```bash
-   brew trust hefgi/tap   # my own tap (suivi); Homebrew refuses untrusted taps
+   brew trust hefgi/tap getsentry/tools hashicorp/tap   # third-party taps (suivi, sentry, terraform); Homebrew refuses untrusted taps
    brew bundle --file=Brewfile
+   ./scripts/register-fonts.sh   # cask fonts can stay unregistered on a fresh Mac; run it on the Mac itself, not over SSH
    ```
    **Install tools built from source with cargo** (`rust` comes from the Brewfile):
    ```bash
@@ -94,6 +95,9 @@ This repository contains my configuration files and setup scripts for a macOS de
    ln -s ~/dotfiles/.config/herdr/config.toml ~/.config/herdr/config.toml
    mkdir -p ~/Library/Application\ Support/Code/User
    ln -s ~/dotfiles/vscode/settings.json ~/Library/Application\ Support/Code/User/settings.json
+   mkdir -p ~/Library/Application\ Support/iTerm2/DynamicProfiles   # iTerm2 profile: Solarized Dark, MesloLGS NF
+   ln -s ~/dotfiles/iterm2/profile.json ~/Library/Application\ Support/iTerm2/DynamicProfiles/dotfiles.json
+   defaults write com.googlecode.iterm2 "Default Bookmark Guid" dotfiles-solarized-dark   # make it the default (quit iTerm2 first)
    ```
 8. **Copy pi configuration** (not symlinked — pi writes runtime data here)
    ```bash
@@ -178,7 +182,7 @@ Once configured, all commits will be automatically signed.
 ### 🎨 Styling: Solarized everywhere
 I use the [Solarized](https://ethanschoonover.com/solarized/) Dark palette across tools for visual consistency.
 Set Solarized Dark in:
-- iTerm2 → Preferences → Profiles → Colors → Load Presets… → Solarized Dark
+- iTerm2: the "Dotfiles" profile from `iterm2/profile.json` (linked in step 7) already has it. and is set as the default there
 - VS Code: Install this [package](https://marketplace.visualstudio.com/items?itemName=ryanolsonx.solarized) and select Solarized Dark
 - Vim: Follow installation instruction [here](https://github.com/altercation/vim-colors-solarized?tab=readme-ov-file#option-2-pathogen-installation-recommended)
 - Sublime Text → Preferences → Color Scheme → Solarized Dark
