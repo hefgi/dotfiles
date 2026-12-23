@@ -18,7 +18,13 @@ function say_greeting {
     emoji="💡"
   fi
 
-  print -P "%F{cyan}${emoji} ${greeting_word} $USER!%f"
+  # Machine name: ~/.machine-name if set (one word, e.g. "server1"),
+  # otherwise the Mac's local hostname.
+  local machine
+  machine=$(head -n1 ~/.machine-name 2>/dev/null)
+  [[ -z $machine ]] && machine=$(scutil --get LocalHostName 2>/dev/null || hostname -s)
+
+  print -P "%F{cyan}${emoji} ${greeting_word} $USER - ${machine}!%f"
 
   # Quotes array
   local quotes=(

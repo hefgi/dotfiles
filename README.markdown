@@ -136,6 +136,7 @@ This repository contains my configuration files and setup scripts for a macOS de
     ```
 11. **Machine-local shell config**
     Anything specific to one machine (work aliases, tools you rarely use) goes in `~/.zshrc.local`, which `.zshrc` sources and git does not track. For example, add recif profile aliases there with `recif add <name> --alias --rc ~/.zshrc.local`.
+    Name the machine for the terminal greeting ("Bonjour fja - server1!") with `echo server1 > ~/.machine-name`; without it the greeting uses the Mac's local hostname.
     Keep secrets such as API keys out of tracked files: load them in `~/.zshrc.local` from 1Password, e.g. `export EXA_API_KEY="$(op read "op://<vault>/<item>/<field>")"`.
 
 12. **Reload your shell**
