@@ -95,9 +95,7 @@ This repository contains my configuration files and setup scripts for a macOS de
    ln -s ~/dotfiles/.config/herdr/config.toml ~/.config/herdr/config.toml
    mkdir -p ~/Library/Application\ Support/Code/User
    ln -s ~/dotfiles/vscode/settings.json ~/Library/Application\ Support/Code/User/settings.json
-   mkdir -p ~/Library/Application\ Support/iTerm2/DynamicProfiles   # iTerm2 profile: Solarized Dark, MesloLGS NF
-   ln -s ~/dotfiles/iterm2/profile.json ~/Library/Application\ Support/iTerm2/DynamicProfiles/dotfiles.json
-   defaults write com.googlecode.iterm2 "Default Bookmark Guid" dotfiles-solarized-dark   # make it the default (quit iTerm2 first)
+   ~/dotfiles/iterm2/install.sh   # iTerm2 profile (Solarized Dark, MesloLGS NF) as the default; quit iTerm2 first and run it from Terminal.app
    ```
 8. **Copy pi configuration** (not symlinked — pi writes runtime data here)
    ```bash
@@ -183,7 +181,7 @@ Once configured, all commits will be automatically signed.
 ### 🎨 Styling: Solarized everywhere
 I use the [Solarized](https://ethanschoonover.com/solarized/) Dark palette across tools for visual consistency.
 Set Solarized Dark in:
-- iTerm2: the "Dotfiles" profile from `iterm2/profile.json` (linked in step 7) already has it. and is set as the default there
+- iTerm2: the "Dotfiles" profile from `iterm2/profile.json` already has it; `iterm2/install.sh` (step 7) installs it as the default. Re-run the script after changing `profile.json`
 - VS Code: Install this [package](https://marketplace.visualstudio.com/items?itemName=ryanolsonx.solarized) and select Solarized Dark
 - Vim: Follow installation instruction [here](https://github.com/altercation/vim-colors-solarized?tab=readme-ov-file#option-2-pathogen-installation-recommended)
 - Sublime Text → Preferences → Color Scheme → Solarized Dark
